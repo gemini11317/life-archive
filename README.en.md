@@ -40,43 +40,32 @@ Every Monday, the previous complete ISO week (Monday to Sunday) is processed:
 3. **Writing and review**: the writer produces the weekly journal and self-observation from the event file; the reviewer blind-reviews the same events, then cross-reviews the journal.
 4. **Digest and presentation**: the orchestrator combines the three parties' outputs, marks disagreements, syncs to the presentation layer; an operations report verifies the outputs actually landed.
 
-See [docs/protocol.md](docs/protocol.md) for the detailed schedule and [docs/architecture.md](docs/architecture.md) for data flow and directory structure. (Docs are currently in Chinese; translations welcome.)
+See [docs/protocol.en.md](docs/protocol.en.md) for the detailed schedule and readiness gates, and [docs/architecture.en.md](docs/architecture.en.md) for data flow and directory structure.
 
-## Quick start
+## Quick start (no specific AI required)
 
-This is a protocol repository, not an out-of-the-box app. The minimal path:
+This is a protocol repository, not an out-of-the-box app. All four roles are abstract: orchestration, classification, writing, and review can be played by any AI product, a local model, or even you pasting prompts manually; storage can be any private cloud drive, local folder, or encrypted volume. The minimal path:
 
-1. Read [docs/protocol.md](docs/protocol.md) to understand the division of labor, the privacy checklist, and the event model.
-2. Create the six directories from [docs/architecture.md](docs/architecture.md) in your own private storage (cloud drive or local folder).
-3. Give the four templates in [prompts/](prompts/) to the corresponding AIs and fill in the placeholders.
-4. Rehearse one week with fictional data first: [examples/fictional-week/](examples/fictional-week/) is a complete example (person and events entirely fictional) — follow its format to produce your own first week.
-5. Field definitions for events, manifests, and run ledgers are in [schemas/](schemas/).
+1. Read [docs/protocol.en.md](docs/protocol.en.md) for the division of labor, privacy checklist, event model, and readiness gates.
+2. Create the six directories from [docs/architecture.en.md](docs/architecture.en.md) in your own private storage, all set to private.
+3. Give the six templates in [prompts/](prompts/) (collector / orchestrator / classifier / weekly-writer / blind-reviewer / cross-review) to whichever AIs play those roles and fill in the placeholders. No automation scheduler is required: trigger each stage manually every Monday in the protocol's order — files on disk are the handoff.
+4. Rehearse one week with fictional data first: [examples/fictional-week/](examples/fictional-week/) is a complete example (person and events entirely fictional, including blind review, cross-review, digest, and run ledger) — follow its format to produce your own first week.
+5. Field definitions are in [schemas/](schemas/); run `python scripts/validate.py` (needs `pip install jsonschema`) to validate your output.
+
+One limitation up front: multi-model blind review can reduce single-model bias, but cannot guarantee objectively correct conclusions (see protocol §11 in the English edition).
 
 ## Repository layout
 
 ```
 .
-├── README.md                  # Chinese README
-├── README.en.md               # This file
-├── LICENSE                    # MIT
-├── docs/
-│   ├── protocol.md            # Protocol: roles, weekly rhythm, event model, privacy & budget rules
-│   └── architecture.md        # Architecture: data flow, directories, files-as-interface
-├── prompts/
-│   ├── classifier.md          # Classifier prompt template
-│   ├── weekly-writer.md       # Writer AI (journal + self-observation) prompt template
-│   ├── blind-reviewer.md      # Reviewer AI blind-review prompt template
-│   └── cross-review.md        # Reviewer AI cross-review prompt template
-├── schemas/
-│   ├── event.schema.json      # Event field definitions
-│   ├── manifest.schema.json   # Weekly output manifest definitions
-│   └── run-ledger.schema.json # Run ledger definitions
-└── examples/
-    └── fictional-week/        # Fully fictional example week
-        ├── events.json
-        ├── weekly-journal.md
-        ├── self-observation.md
-        └── manifest.json
+├── README.md / README.en.md
+├── CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / LICENSE
+├── docs/        # protocol & architecture (Chinese + English)
+├── prompts/     # six role prompt templates
+├── schemas/     # event / weekly-events / manifest / run-ledger
+├── scripts/validate.py   # validator (also run in CI)
+├── tests/       # intentionally-invalid fixture
+└── examples/fictional-week/  # fully fictional complete example week
 ```
 
 ## Privacy principles
@@ -87,7 +76,7 @@ This is a protocol repository, not an out-of-the-box app. The minimal path:
 - **No fabrication**: no invented facts, emotions, or motives; no psychological diagnosis; no numeric scoring. Missing items are marked missing, not ghost-written.
 - **Budget caps**: classifier calls have weekly/monthly budget caps; hitting a cap degrades gracefully to orchestrator-only processing. Unverified costs are recorded as "to be reconciled," never invented.
 
-See the privacy-filtering section of [docs/protocol.md](docs/protocol.md) for the full checklist.
+See the privacy-filtering section of [docs/protocol.en.md](docs/protocol.en.md) for the full checklist, and [SECURITY.md](SECURITY.md) for the boundary between protocol protection and technical enforcement.
 
 ## License
 

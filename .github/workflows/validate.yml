@@ -1,0 +1,25 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependencies
+        run: pip install jsonschema
+      - name: Validate schemas and fictional example
+        run: python scripts/validate.py
+      - name: Intentionally-invalid fixture must fail
+        run: |
+          if python scripts/validate.py --example tests/fixtures/invalid-week; then
+            echo "ERROR: invalid fixture unexpectedly passed validation"
+            exit 1
+          fi
+          echo "OK: invalid fixture failed validation as expected"
