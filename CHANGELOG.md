@@ -5,6 +5,34 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - Unreleased
+
+### Fixed
+
+- Validator now enforces the digest hard gate: a formal digest
+  (`current`, not `partial`) requires a valid `current` cross-review;
+  otherwise it may only be labelled `partial`.
+- `superseded_by` must point to an existing product of the same kind
+  with a higher version (previously only the number was compared).
+- `week` must be a real ISO week and `period_start`/`period_end`
+  exactly its Monday and Sunday.
+- Manifest references must be files that actually exist inside the
+  archive directory; directory references, absolute paths, and paths
+  escaping the directory (including via symlinks) are rejected.
+- Production/test isolation is now bidirectional: `production` together
+  with `fictional=true` is rejected by the validator and by the
+  manifest, run-ledger, and weekly-events schemas.
+- Fictional run ledger timeline corrected: cross-review v1 now finds
+  the journal v1 issue before journal v2 is produced, followed by
+  cross-review v2 confirming the fix (previously journal v2 finished
+  before the cross-review that supposedly prompted it).
+
+### Added
+
+- One deliberately failing fixture per fix above under
+  `tests/fixtures/invalid-*/`; the validator's default run asserts
+  each is rejected, so CI covers them all.
+
 ## [0.2.0] - 2026-12-20
 
 ### Added

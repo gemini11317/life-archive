@@ -1,1 +1,102 @@
-{"$id":"https://example.org/life-archive/schemas/v1/weekly-events.schema.json","$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"allOf":[{"if":{"properties":{"environment":{"const":"test"}},"required":["environment"]},"then":{"properties":{"fictional":{"const":true}},"required":["fictional"]}}],"description":"完整的每周事件文件：周期元数据 + 事件数组。事件条目遵循 event.schema.json。","properties":{"environment":{"enum":["production","test"],"type":"string"},"events":{"items":{"$ref":"event.schema.json"},"type":"array"},"fictional":{"description":"是否为完全虚构的演示数据。environment=test 的示例必须为 true。","type":"boolean"},"note":{"description":"自由备注。不得写入真实个人信息。","type":"string"},"period_end":{"format":"date","type":"string"},"period_start":{"format":"date","type":"string"},"schema_version":{"const":"1.0","description":"本文件遵循的 Schema 版本。破坏性变更升主版本；旧数据按其声明版本校验。","type":"string"},"week":{"pattern":"^[0-9]{4}-W[0-9]{2}$","type":"string"}},"required":["schema_version","week","period_start","period_end","environment","events"],"title":"Life Archive Weekly Events","type":"object"}
+{
+  "$id": "https://example.org/life-archive/schemas/v1/weekly-events.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "environment": {
+            "const": "test"
+          }
+        },
+        "required": [
+          "environment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fictional": {
+            "const": true
+          }
+        },
+        "required": [
+          "fictional"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "environment": {
+            "const": "production"
+          }
+        },
+        "required": [
+          "environment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fictional": {
+            "not": {
+              "const": true
+            }
+          }
+        },
+        "description": "production 禁止 fictional=true（双向隔离）。"
+      }
+    }
+  ],
+  "description": "完整的每周事件文件：周期元数据 + 事件数组。事件条目遵循 event.schema.json。",
+  "properties": {
+    "environment": {
+      "enum": [
+        "production",
+        "test"
+      ],
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "$ref": "event.schema.json"
+      },
+      "type": "array"
+    },
+    "fictional": {
+      "description": "是否为完全虚构的演示数据。environment=test 的示例必须为 true。",
+      "type": "boolean"
+    },
+    "note": {
+      "description": "自由备注。不得写入真实个人信息。",
+      "type": "string"
+    },
+    "period_end": {
+      "format": "date",
+      "type": "string"
+    },
+    "period_start": {
+      "format": "date",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "description": "本文件遵循的 Schema 版本。破坏性变更升主版本；旧数据按其声明版本校验。",
+      "type": "string"
+    },
+    "week": {
+      "pattern": "^[0-9]{4}-W[0-9]{2}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "week",
+    "period_start",
+    "period_end",
+    "environment",
+    "events"
+  ],
+  "title": "Life Archive Weekly Events",
+  "type": "object"
+}

@@ -169,6 +169,12 @@ Other privacy rules:
 - `manifest.json` records each output's current version and superseded
   relationships; see
   [../schemas/manifest.schema.json](../schemas/manifest.schema.json).
+  `superseded_by` must point to an existing output of the same kind with
+  a higher version; manifest references must be files that actually
+  exist inside the archive directory — directory references and paths
+  escaping the directory are rejected (validator-enforced).
+- `week` must be a real ISO week, with `period_start`/`period_end`
+  exactly its Monday and Sunday (validator-enforced).
 - The run ledger records each step's inputs, outputs, usage, and
   anomalies; see
   [../schemas/run-ledger.schema.json](../schemas/run-ledger.schema.json).
@@ -221,7 +227,10 @@ excludes test data.
 
 - `environment=test` must always be accompanied by `fictional=true`
   (for example data) or another explicit test marker; a bare
-  `environment=test` without such a marker is invalid.
+  `environment=test` without such a marker is invalid. Conversely,
+  `environment=production` must never appear together with
+  `fictional=true` (bidirectional isolation, enforced by both the
+  schemas and the validator).
 - Test data never enters production digests, long-term trends, or the
   presentation layer.
 - This is enforced by the validator: files that mix test markers with
