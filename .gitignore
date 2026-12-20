@@ -1,0 +1,28 @@
+# 真实存档数据永不进仓库
+data/
+archive/
+private/
+01_Inbox/
+02_Processed/
+03_Weekly/
+04_Reflection/
+05_Archive/
+06_System/
+
+# 密钥与凭据
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+*token*
+
+# 本地配置
+local.*
+*.local.json
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
