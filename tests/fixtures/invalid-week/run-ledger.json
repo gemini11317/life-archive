@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "week": "2026-W03",
+  "environment": "test",
+  "fictional": true,
+  "note": "故意失败用例的占位台账。",
+  "runs": [
+    {
+      "step": "collect",
+      "started_at": "2026-01-19T00:30:00+08:00",
+      "status": "completed"
+    }
+  ]
+}

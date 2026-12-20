@@ -1,1 +1,90 @@
-{"coverage":{"days_covered":["2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-17","2026-01-18"],"days_missing":[],"material_sources":{"orchestrator":3,"reviewer":1,"writer":3},"notes":"虚构示例，覆盖完整仅为演示。"},"environment":"test","event_count":7,"fictional":true,"note":"虚构示例清单，演示 manifest 格式。environment 为 test。","period_end":"2026-01-18","period_start":"2026-01-12","products":[{"author":"orchestrator","file":"examples/fictional-week/events.json","kind":"events","status":"current","version":1},{"author":"writer","file":"examples/fictional-week/weekly-journal.md","kind":"weekly_journal","status":"current","version":1},{"author":"writer","file":"examples/fictional-week/self-observation.md","kind":"self_observation","status":"current","version":1}],"week":"2026-W03"}
+{
+  "schema_version": "1.0",
+  "week": "2026-W03",
+  "period_start": "2026-01-12",
+  "period_end": "2026-01-18",
+  "environment": "test",
+  "fictional": true,
+  "note": "虚构示例清单，演示 manifest 格式。environment=test、fictional=true，永远不进正式存档。",
+  "event_count": 7,
+  "coverage": {
+    "days_covered": [
+      "2026-01-12",
+      "2026-01-13",
+      "2026-01-14",
+      "2026-01-15",
+      "2026-01-16",
+      "2026-01-17",
+      "2026-01-18"
+    ],
+    "days_missing": [],
+    "material_sources": {
+      "orchestrator": 3,
+      "reviewer": 1,
+      "writer": 3
+    },
+    "notes": "虚构示例。日期覆盖完整，但 reviewer 素材仅 1 条、摄影师后续无记录，属来源与后续覆盖缺口；缺失不等于没发生。"
+  },
+  "products": [
+    {
+      "kind": "events",
+      "file": "events.json",
+      "version": 1,
+      "status": "current",
+      "author": "orchestrator"
+    },
+    {
+      "kind": "weekly_journal",
+      "file": "weekly-journal-v1.md",
+      "version": 1,
+      "status": "superseded",
+      "author": "writer",
+      "superseded_by": 2,
+      "note": "v1 把推断情绪「空落」写成事实叙述，交叉审阅指出后重产 v2。"
+    },
+    {
+      "kind": "weekly_journal",
+      "file": "weekly-journal.md",
+      "version": 2,
+      "status": "current",
+      "author": "writer",
+      "note": "修正推断情绪标注。"
+    },
+    {
+      "kind": "self_observation",
+      "file": "self-observation.md",
+      "version": 1,
+      "status": "current",
+      "author": "writer"
+    },
+    {
+      "kind": "blind_analysis",
+      "file": "blind-analysis.md",
+      "version": 1,
+      "status": "current",
+      "author": "reviewer",
+      "blind": true
+    },
+    {
+      "kind": "cross_review",
+      "file": "cross-review.md",
+      "version": 1,
+      "status": "current",
+      "author": "reviewer"
+    },
+    {
+      "kind": "digest",
+      "file": "digest.md",
+      "version": 1,
+      "status": "current",
+      "author": "orchestrator"
+    },
+    {
+      "kind": "run_ledger",
+      "file": "run-ledger.json",
+      "version": 1,
+      "status": "current",
+      "author": "orchestrator"
+    }
+  ]
+}

@@ -42,15 +42,17 @@
 
 具体时刻表见 [docs/protocol.md](docs/protocol.md)，数据流与目录结构见 [docs/architecture.md](docs/architecture.md)。
 
-## 快速开始
+## 快速开始（不依赖任何特定 AI）
 
-这是一个协议仓库，不是开箱即用的应用。最小可用路径：
+这是一个协议仓库，不是开箱即用的应用。四个角色都是抽象的：调度、分类、写作、审阅可以由任意 AI 产品、本地模型，甚至你手动粘贴提示词来扮演；存储可以是任意私有云盘、本地目录或加密卷。最小可用路径：
 
-1. 读 [docs/protocol.md](docs/protocol.md)，理解分工、隐私清单和事件模型。
-2. 在你自己的私有存储（云盘、本地目录均可）里按 [docs/architecture.md](docs/architecture.md) 建六个目录。
-3. 把 [prompts/](prompts/) 里的四个模板分别交给对应的 AI，填好占位符。
-4. 先用虚构数据演练一周：[examples/fictional-week/](examples/fictional-week/) 是一份完整示例（人物、事件全部虚构），照着它的格式产出你自己的第一周。
-5. 事件、清单、台账的字段定义在 [schemas/](schemas/)。
+1. 读 [docs/protocol.md](docs/protocol.md)（[English](docs/protocol.en.md)），理解分工、隐私清单、事件模型与就绪门。
+2. 在你自己的私有存储里按 [docs/architecture.md](docs/architecture.md) 建六个目录，全部设为私有。
+3. 把 [prompts/](prompts/) 里的六个模板（collector / orchestrator / classifier / weekly-writer / blind-reviewer / cross-review）分别交给扮演对应角色的 AI，填好占位符。没有自动化调度也没关系：每周一手动按协议第 2 节的顺序逐个触发，文件落盘即接力。
+4. 先用虚构数据演练一周：[examples/fictional-week/](examples/fictional-week/) 是一份完整示例（人物、事件全部虚构，含盲审、交叉审阅、汇总与台账），照着它的格式产出你自己的第一周。
+5. 事件、清单、台账的字段定义在 [schemas/](schemas/)；跑 `python scripts/validate.py`（需 `pip install jsonschema`）校验你的产出。
+
+方法局限先说清：多模型盲审可以降低单一模型偏差，但不能保证结论客观正确（见协议第 10 节）。
 
 ## 目录说明
 
@@ -58,24 +60,20 @@
 .
 ├── README.md                  # 本文件
 ├── LICENSE                    # MIT
+├── CHANGELOG.md / CONTRIBUTING.md / SECURITY.md
 ├── docs/
-│   ├── protocol.md            # 协议：分工、周节奏、事件模型、隐私与预算规则
-│   └── architecture.md        # 架构：数据流、目录结构、文件即接口
-├── prompts/
-│   ├── classifier.md          # 分类模型提示词模板
-│   ├── weekly-writer.md       # 写作 AI（周记+自我观察）提示词模板
-│   ├── blind-reviewer.md      # 审阅 AI 盲审提示词模板
-│   └── cross-review.md        # 审阅 AI 交叉审阅提示词模板
-├── schemas/
-│   ├── event.schema.json      # 事件字段定义
-│   ├── manifest.schema.json   # 每周产物清单定义
-│   └── run-ledger.schema.json # 运行台账定义
-└── examples/
-    └── fictional-week/        # 完全虚构的示例周
-        ├── events.json
-        ├── weekly-journal.md
-        ├── self-observation.md
-        └── manifest.json
+│   ├── protocol.md / protocol.en.md        # 协议（中/英）
+│   └── architecture.md / architecture.en.md # 架构（中/英）
+├── prompts/                   # 六个角色提示词模板
+│   ├── collector.md / orchestrator.md / classifier.md
+│   └── weekly-writer.md / blind-reviewer.md / cross-review.md
+├── schemas/                   # event / weekly-events / manifest / run-ledger
+├── scripts/validate.py        # 校验脚本（CI 同步运行）
+├── tests/                     # 故意失败用例
+└── examples/fictional-week/   # 完全虚构的完整示例周
+    ├── events.json / manifest.json / run-ledger.json
+    ├── weekly-journal.md（v2）/ weekly-journal-v1.md（superseded）
+    └── self-observation.md / blind-analysis.md / cross-review.md / digest.md
 ```
 
 ## 隐私原则
