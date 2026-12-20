@@ -17,7 +17,7 @@
 | 周记 | 写作 AI | `weekly-journal.md` | v1 superseded → **v2 current**（原因见下） |
 | 自我观察（九维度） | 写作 AI | `self-observation.md` | v1 · current |
 | 盲审独立分析 | 审阅 AI | `blind-analysis.md` | v1 · current |
-| 交叉审阅 | 审阅 AI | `cross-review.md` | v1 · current |
+| 交叉审阅 | 审阅 AI | `cross-review.md` | v1 superseded → **v2 current**（审阅 v1 发现问题、v2 确认修正） |
 | 本汇总 | 调度方 | `digest.md` | v1 · current |
 | 清单与台账 | 调度方 | `manifest.json`、`run-ledger.json` | current |
 

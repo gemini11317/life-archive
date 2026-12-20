@@ -78,7 +78,7 @@
 其他隐私规则：
 
 - 全部存档文件默认私有，不共享。
-- **正式与测试严格分离**：演练/虚构数据统一标识为 `environment: "test"` 且 `fictional: true`（校验器强制），永远不进正式周刊、长期趋势与展示层；正式文件 `environment: "production"`，不带 test 前缀。
+- **正式与测试严格分离**：演练/虚构数据统一标识为 `environment: "test"` 且 `fictional: true`（校验器强制），永远不进正式周刊、长期趋势与展示层；正式文件 `environment: "production"`，不带 test 前缀，且禁止与 `fictional: true` 同时出现（双向隔离，校验器与 Schema 双重强制）。
 - 素材来源与报告作者分开记录（谁提供的素材、谁写的报告，是两件事）。
 
 ## 6. 预算与降级
@@ -91,7 +91,8 @@
 ## 7. 产物版本规则
 
 - **不覆盖历史产物**：修订产生新版本文件，文件名递增后缀（如 `weekly-journal-v2.md`），旧版保留。
-- `manifest.json` 标注每个产物的当前版本与 superseded（已被取代）关系，见 [../schemas/manifest.schema.json](../schemas/manifest.schema.json)。
+- `manifest.json` 标注每个产物的当前版本与 superseded（已被取代）关系，见 [../schemas/manifest.schema.json](../schemas/manifest.schema.json)。`superseded_by` 必须指向同类、实际存在且版本更高的产物；manifest 引用必须是存档目录内实际存在的文件，禁止目录引用与路径越界（校验器强制）。
+- `week` 必须是真实存在的 ISO 周，`period_start`/`period_end` 恰为该周周一与周日（校验器强制）。
 - 运行台账记录每一步的输入、输出、用量与异常，见 [../schemas/run-ledger.schema.json](../schemas/run-ledger.schema.json)。
 - 增量处理（如某 AI 补交素材）只新增/变更受影响的事件与产物，不整周重跑；事件 ID 规则在增量时同样适用。
 

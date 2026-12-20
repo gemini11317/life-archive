@@ -67,10 +67,20 @@
     },
     {
       "kind": "cross_review",
-      "file": "cross-review.md",
+      "file": "cross-review-v1.md",
       "version": 1,
+      "status": "superseded",
+      "author": "reviewer",
+      "superseded_by": 2,
+      "note": "审阅周记 v1 并指出「空落」细节溢出；周记重产 v2 后交叉审阅亦重产 v2 确认修正。"
+    },
+    {
+      "kind": "cross_review",
+      "file": "cross-review.md",
+      "version": 2,
       "status": "current",
-      "author": "reviewer"
+      "author": "reviewer",
+      "note": "确认周记 v2 已修正推断情绪问题，为正式汇总的就绪门依据。"
     },
     {
       "kind": "digest",

@@ -170,6 +170,28 @@
           "fictional"
         ]
       }
+    },
+    {
+      "if": {
+        "properties": {
+          "environment": {
+            "const": "production"
+          }
+        },
+        "required": [
+          "environment"
+        ]
+      },
+      "then": {
+        "properties": {
+          "fictional": {
+            "not": {
+              "const": true
+            }
+          }
+        },
+        "description": "production 禁止 fictional=true（双向隔离）。"
+      }
     }
   ]
 }
